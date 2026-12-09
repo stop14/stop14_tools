@@ -3,17 +3,14 @@
 namespace Drupal\stop14_tools\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
+use Drupal\Core\Block\Attribute\Block;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 
-/**
- * Provides a user interface block for Browser mechanisms.
- * CURRENT A STUB FUNCTION.
- *
- * @Block(
- *   id = "stop14_tools_browser_toolbar",
- *   admin_label = @Translation("Stop14 Browser Toolbar"),
- *   category = @Translation("Stop14")
- * )
- */
+#[Block(
+  id: 'stop14_tools_browser_toolbar',
+  admin_label: new TranslatableMarkup('Stop14 Browser Toolbar'),
+  category: new TranslatableMarkup('Stop14'),
+)]
 class BrowserToolbar extends BlockBase {
 
   /**

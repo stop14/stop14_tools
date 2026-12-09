@@ -12,20 +12,21 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\views\Plugin\views\display\DisplayPluginBase;
 use Drupal\views\Plugin\views\style\StylePluginBase;
 use Drupal\views\ViewExecutable;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\views\Attribute\ViewsStyle;
 
 /**
  * Style plugin to render each item in a Ribbon Layout.
  *
  * @ingroup views_style_plugins
- *
- * @ViewsStyle(
- *   id = "ribbon",
- *   title = @Translation("Ribbon"),
- *   help = @Translation("Create a Netflix-stlye ribbon interface."),
- *   theme = "views_view_ribbon",
- *   display_types = {"normal"}
- * )
  */
+#[ViewsStyle(
+  id: 'ribbon',
+  title: new TranslatableMarkup('Ribbon'),
+  help: new TranslatableMarkup('Create a Netflix-style ribbon interface.'),
+  theme: 'views_view_ribbon',
+  display_types: ['normal'],
+)]
 class Ribbon extends StylePluginBase {
 
   /**

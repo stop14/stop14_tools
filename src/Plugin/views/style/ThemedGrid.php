@@ -12,20 +12,21 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\views\Plugin\views\display\DisplayPluginBase;
 use Drupal\views\Plugin\views\style\StylePluginBase;
 use Drupal\views\ViewExecutable;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\views\Attribute\ViewsStyle;
 
 /**
  * Style plugin to render each item in a Themed Grid Layout.
  *
  * @ingroup views_style_plugins
- *
- * @ViewsStyle(
- *   id = "themed_grid",
- *   title = @Translation("Themed Grid"),
- *   help = @Translation("Create a theme-managed grid to maintain stylistic consistency. Requires a supporting theme."),
- *   theme = "views_view_themed_grid",
- *   display_types = {"normal"}
- * )
  */
+#[ViewsStyle(
+  id: 'themed_grid',
+  title: new TranslatableMarkup('Themed Grid'),
+  help: new TranslatableMarkup('Create a theme-managed grid to maintain stylistic consistency. Requires a supporting theme.'),
+  theme: 'views_view_themed_grid',
+  display_types: ['normal'],
+)]
 class ThemedGrid extends StylePluginBase {
 
   /**
